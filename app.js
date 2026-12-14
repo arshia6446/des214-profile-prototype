@@ -116,7 +116,8 @@ function profilePage() {
 }
 function setView(next) {
   view = next;
-  if (next !== "intro" && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+  const hash = next === "intro" ? "#welcome" : "#" + next;
+  if (location.hash !== hash) history.replaceState(null, "", hash);
 }
 function render() {
   clearSpotlight();
@@ -390,7 +391,7 @@ window.addEventListener("hashchange", () => {
     return;
   }
   started = true;
-  setView(location.hash === "#profile" ? "profile" : "home");
+  setView(location.hash === "#welcome" ? "intro" : location.hash === "#profile" ? "profile" : "home");
   persist();
   render();
   window.scrollTo(0, 0);
@@ -399,6 +400,7 @@ window.addEventListener("hashchange", () => {
 
 if (finished || (guide !== null && guide > 0)) setView("profile");
 else if (guide === 0) setView("home");
+else if (location.hash === "#welcome") setView("intro");
 else if (location.hash === "#profile") setView("profile");
 else if (location.hash === "#home" || started) setView("home");
 render();
