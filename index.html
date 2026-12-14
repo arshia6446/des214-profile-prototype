@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ee">
+  <title>LinkedIn Profile Walkthrough | DES214 Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top" id="top">
+    <div class="top-inner">
+      <a class="brand" href="#home" aria-label="LinkedIn profile demo home"><img src="./assets/linkedin.svg" alt="" width="32" height="32"><span>LinkedIn</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home" id="nav-home">Home</a>
+        <a href="#profile" id="nav-profile">My profile</a>
+      </nav>
+      <span class="demo-label"><i></i> DES214 prototype</span>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div id="shade" hidden></div>
+  <aside id="coach" aria-label="Profile guide" hidden>
+    <img id="guide-art" alt="" width="150" height="124">
+    <div class="bubble">
+      <div class="guide-meta" id="step-count"></div>
+      <h2 id="step-title"></h2>
+      <p id="step-copy"></p>
+      <div class="guide-actions">
+        <button id="back" class="quiet">Back</button>
+        <button id="skip" class="quiet">Skip</button>
+        <button id="exit" class="quiet">Exit guide</button>
+      </div>
+    </div>
+  </aside>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <dialog id="complete" aria-labelledby="complete-title">
+    <div class="celebrate">
+      <img src="./assets/mascot-4.png" alt="" width="190" height="155">
+      <h2 id="complete-title">Great, you’re all set!</h2>
+      <p>Your profile is ready to revisit and update as you gain new experience.</p>
+      <button class="primary" id="complete-continue" autofocus>Continue <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
